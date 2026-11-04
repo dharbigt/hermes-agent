@@ -2786,7 +2786,6 @@ class BasePlatformAdapter(ABC):
         (``0`` = no auto-delete); non-fatal if config is unreadable."""
         return _or_default(
             lambda: int(_config_section("display").get("ephemeral_system_ttl", 0)), 0)
-
     def _schedule_ephemeral_delete(self, chat_id: str, message_id: str, ttl_seconds: int) -> None:
         """Spawn a detached task that deletes ``message_id`` after ``ttl_seconds``; best-effort
         (gateway restart, permission denied, Telegram 48h window) swallowed at debug level."""
