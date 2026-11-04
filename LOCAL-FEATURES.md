@@ -77,7 +77,12 @@ This document catalogs discrete features added to `/opt/data/hermes-agent-work`,
 
 ## Merge Status
 
-- **Latest merge commit:** `0012d42d63` — "Merge upstream/main into our branch"
-- **All upstream changes through:** October 2026 (latest official main)
-- **No unresolved conflicts** — merge was clean
+- **Latest merge commit:** `830badf6dc` — "Merge upstream/main into work branch" (Nov 4, 2026)
+- **Upstream reference:** `71736c9f32` — "docs(bot-mode): canonical-groups doc describes the roster rows, not the Refresh button"
+- **All upstream changes through:** November 2026 (latest official main)
+- **Conflicts resolved:** 9 files with strategic merges:
+  - Kept our Keybase plugin hooks and `/clear` command support
+  - Kept our agent-callable `reset_session` tool and configuration gates
+  - Kept our Git toolset for profile-scoped repository operations
+  - Preserved all custom features while integrating latest upstream
 - **Feature isolation:** Each feature is independently reviewable via its commit(s)
