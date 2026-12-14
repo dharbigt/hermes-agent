@@ -80,7 +80,23 @@ def test_archive_gate_uses_bootstrap_python_and_trusted_exact_revision():
 
 def test_scheduled_and_main_r2_consumers_skip_without_credentials():
     """Only explicit release runs may fail on missing R2; main and the nightly stay green."""
-    prune = load("canary-release.yml")["jobs"]["prune"]
+    canary = load("canary-release.yml")["jobs"]
+    tag = canary["tag"]
+    prune = canary["prune"]
+    official_main = {
+        "repository": "NousResearch/hermes-agent",
+        "ref_name": "main",
+        "event": {"repository": {"default_branch": "main"}},
+    }
+    fork_main = {
+        **official_main,
+        "repository": "dharbigt/hermes-agent",
+    }
+    assert gate(tag["if"], {}, {}, github=official_main)
+    assert not gate(tag["if"], {}, {}, github=fork_main)
+    assert not gate(tag["if"], {}, {}, github={**official_main, "ref_name": "feature"})
+    assert not gate(prune["if"], {}, {"tag": {"result": "skipped"}}, github=fork_main)
+
     assert R2_ENV <= prune["env"].keys()
     r2_steps = [s for s in prune["steps"] if "scripts.releases.r2" in s.get("run", "")]
     assert r2_steps and all(needs_r2_credentials(s) for s in r2_steps)
